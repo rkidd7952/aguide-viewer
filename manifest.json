@@ -25,7 +25,7 @@
     "README.guide",
     "prefs.html",
     "utils.js",
-    "tokenbuffer.js",
+    "tokenbuffer.js"
   ],
   "icons": {
     "16": "icon16x16.png",
