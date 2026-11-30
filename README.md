@@ -28,7 +28,7 @@ Firefox:
     Click AGuide Viewer
     In the Permissions and Data tab, enable the optional permission "Access local files on your computer".
 
-   ![Local file access](local-file-permission.png)
+   ![Local file access](doc/local-file-permission.png)
 
 Firefox (development build):
  - Browse to about:debugging#/runtime/this-firefox
