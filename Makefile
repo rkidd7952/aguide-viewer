@@ -52,12 +52,18 @@ dist: clean tag
 # make VERSION=vers [FORCE=-f] tag
 GS=git status --porcelain --untracked-files=no
 tag:
-	@test -n "$(VERSION)" || (echo "usage: make tag VERSION=vers" && false)
+	@test -n "$(VERSION)" || (echo "usage: make VERSION=vers tag" && false)
 	@test -z "`$(GS)`" -o -n "$(DIRTY_OK)" || (echo "Uncommitted changes exist in tree; set DIRTY_OK to bypass" && false)
 	jq -M '.version = "$(VERSION)"' manifest.json > manifest.json.tmp && mv manifest.json.tmp manifest.json
-	test -z "`git diff manifest.json`" || git commit -m "Tagging version $(VERSION)" manifest.json
+	sed -e 's/{{VERSION}}/$(VERSION)/g' < README.md.in > README.md
+	sed -e 's/{{VERSION}}/$(VERSION)/g' < README.guide.in > README.guide
+	test -z "`git diff manifest.json`" || git commit -m "Tagging version $(VERSION)" manifest.json README.md README.guide
 	git tag $(FORCE) -m "Tagging version $(VERSION)" "v$(VERSION)"
 	@echo "*** Push tag with \`git push origin v$(VERSION)\` ***"
+
+README.%: README.%.in
+	@test -n "$(VERSION)" || (echo "usage: make VERSION=vers $@" && false)
+	sed -e 's/{{VERSION}}/$(VERSION)/g' < $< > $@
 
 aguide-tester-image:
 	docker build -f Dockerfile.test -t aguide-tester .
