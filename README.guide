@@ -53,10 +53,15 @@ Chromium* on all platforms.
 Installation
 
 Firefox:
- - Download the release build from https://sourceforge.net/projects/aguide-viewer/files/v0.6/aguide-0.6.xpi/download
+ - Download the release build from https://sourceforge.net/projects/aguide-viewer/files/v0.9/aguide-0.9.xpi/download
  - Tools > Add-ons
  - (Gear icon) > Install Add-on From File...
- - Choose aguide-0.6.xpi
+ - Choose aguide-0.9.xpi
+ - Firefox 153 and newer restricts extension access to local files by default.  If you wish to render AmigaGuide documents using a file:// URL (or File->Open/Control+O), grant the "Access local files on your computer" permission in the extension management panel.
+
+    Click the extension icon in the toolbar (or Menu -> Extensions and Themes).
+    Click AGuide Viewer
+    In the Permissions and Data tab, enable the optional permission "Access local files on your computer".
 
 Firefox (development build):
  - Browse to about:debugging#/runtime/this-firefox
